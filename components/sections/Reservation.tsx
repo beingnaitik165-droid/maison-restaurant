@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef } from "react";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Parallax } from "@/components/motion/Parallax";
@@ -8,17 +9,13 @@ import { RevealText } from "@/components/motion/RevealText";
 import { PhotoFrame } from "@/components/site/PhotoFrame";
 import { gsap, media } from "@/lib/gsap";
 import { photos } from "@/lib/photos";
+import { MAX_GUESTS, SLOTS } from "@/lib/reservations/config";
 
-const TIMES = ["17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"];
-const GUESTS = Array.from({ length: 8 }, (_, index) => `${index + 1}`);
-
-/*
- * Reservation: dark surface with champagne gold.
- * This is a demonstration form. It does not send a request, and no table is held.
- * It must be connected to a booking system before any reservation is confirmed.
+/**
+ * The invitation on the home page. It only asks when and how many, then opens the floor plan
+ * at /reserve, where the table is chosen and the reservation is really saved.
  */
 export function Reservation() {
-  const [submitted, setSubmitted] = useState(false);
   const formId = useId();
   const section = useRef<HTMLElement>(null);
 
@@ -42,11 +39,6 @@ export function Reservation() {
     },
     { scope: section },
   );
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
 
   return (
     <section
@@ -75,65 +67,42 @@ export function Reservation() {
         </div>
 
         <div className="mt-12 lg:mt-16 lg:pl-[5vw]">
-          <div className="grid gap-8 sm:grid-cols-2">
-            <p className="max-w-md text-body-lg text-ivory-100/80">
-              Choose an evening and tell us a little about your party. We will look after the rest.
-            </p>
-            <p className="max-w-md border-l border-gold-300/60 pl-5 text-body text-ivory-100/70">
-              Demonstration form. Submitting does not send a booking and does not hold a table. Reservations
-              are confirmed only once a booking system is connected.
-            </p>
-          </div>
-          <form id={formId} onSubmit={handleSubmit} className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2">
+          <p className="max-w-lg text-body-lg text-ivory-100/80">
+            Choose an evening, then walk through the room and pick the exact table you would like.
+          </p>
+
+          <form id={formId} action="/reserve#plan" method="get" className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-3">
             <Field id={`${formId}-date`} label="Date">
               <input id={`${formId}-date`} name="date" type="date" required className="field-input" style={{ colorScheme: "dark" }} />
             </Field>
-
             <Field id={`${formId}-time`} label="Time">
               <select id={`${formId}-time`} name="time" required defaultValue="19:30" className="field-input">
-                {TIMES.map((time) => (
+                {SLOTS.map((time) => (
                   <option key={time} value={time} className="bg-ink-900">
                     {time}
                   </option>
                 ))}
               </select>
             </Field>
-
             <Field id={`${formId}-guests`} label="Guests">
               <select id={`${formId}-guests`} name="guests" required defaultValue="2" className="field-input">
-                {GUESTS.map((guest) => (
-                  <option key={guest} value={guest} className="bg-ink-900">
-                    {guest}
+                {Array.from({ length: MAX_GUESTS }, (_, index) => (
+                  <option key={index} value={index + 1} className="bg-ink-900">
+                    {index + 1}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field id={`${formId}-name`} label="Name">
-              <input id={`${formId}-name`} name="name" type="text" autoComplete="name" required className="field-input" />
-            </Field>
-
-            <Field id={`${formId}-email`} label="Email">
-              <input id={`${formId}-email`} name="email" type="email" autoComplete="email" required className="field-input" />
-            </Field>
-
-            <Field id={`${formId}-phone`} label="Phone">
-              <input id={`${formId}-phone`} name="phone" type="tel" autoComplete="tel" className="field-input" />
-            </Field>
-
-            <div className="sm:col-span-2 flex flex-col gap-6">
-              <Magnetic className="w-full sm:w-auto sm:self-start">
-                <button type="submit" className="btn-maison w-full sm:w-auto">
-                  Request a Table
+            <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-5 sm:col-span-3">
+              <Magnetic>
+                <button type="submit" className="btn-maison">
+                  Choose your table
                 </button>
               </Magnetic>
-              <p role="status" aria-live="polite" className="min-h-[1.5em] text-body text-gold-300">
-                {submitted && (
-                  <span className="status-in block">
-                    Demonstration only. Your request has not been sent and no table is reserved.
-                  </span>
-                )}
-              </p>
+              <Link href="/reserve/manage" className="py-3 text-body underline decoration-gold-300 underline-offset-8">
+                Change or cancel a reservation
+              </Link>
             </div>
           </form>
         </div>

@@ -1,19 +1,24 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 import { Wordmark } from "./Wordmark";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#top" },
-  { label: "Our Story", href: "#story" },
-  { label: "Menu", href: "#menu" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", section: "top" },
+  { label: "Our Story", section: "story" },
+  { label: "Menu", section: "menu" },
+  { label: "Experiences", section: "experiences" },
+  { label: "Contact", section: "contact" },
 ] as const;
 
-const RESERVE_HREF = "#reserve";
+/** Works from every page; on the home page smooth scrolling takes over. */
+const sectionUrl = (id: string) => `/#${id}`;
+
+const RESERVE_HREF = "/reserve";
 
 /*
  * The header takes its colours from the section behind it (data-tone on each section):
@@ -31,17 +36,18 @@ const TONES: Record<Tone, string> = {
 };
 
 /*
- * In-page links are plain <a> tags on purpose: Lenis intercepts #anchor clicks
+ * Links to home page sections are plain <a> tags on purpose: Lenis intercepts #anchor clicks
  * to scroll smoothly. Next.js <Link> would also handle the click and conflict with it.
  */
 export function SiteNav() {
   const [tone, setTone] = useState<Tone>("photo");
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState("#top");
+  const [current, setCurrent] = useState("/#top");
   const progressRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { lock, unlock } = useSmoothScroll();
+  const pathname = usePathname();
 
   // Header state on scroll: colours, progress line, current section.
   useEffect(() => {
@@ -63,7 +69,7 @@ export function SiteNav() {
         const box = item.getBoundingClientRect();
         return box.top <= middle && box.bottom > middle;
       });
-      setCurrent(range - window.scrollY < 4 ? "#contact" : section ? `#${section.id}` : "");
+      setCurrent(range - window.scrollY < 4 ? "/#contact" : section ? `/#${section.id}` : "");
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -77,7 +83,7 @@ export function SiteNav() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   // Escape and desktop widths close the mobile panel.
   useEffect(() => {
@@ -117,13 +123,19 @@ export function SiteNav() {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,color] duration-[var(--duration-ui)] ease-maison ${TONES[headerTone]}`}
       >
         <div className="mx-auto flex h-20 max-w-[var(--container-maison)] items-center justify-between px-[var(--spacing-gutter)] md:h-24">
-          <a href="#top" aria-label="MAISON, back to top" onClick={closeMenu} className="shrink-0">
-            <Wordmark className="h-7 w-auto md:h-8" />
-          </a>
+          {pathname === "/" ? (
+            <a href={sectionUrl("top")} aria-label="MAISON, back to top" onClick={closeMenu} className="shrink-0">
+              <Wordmark className="h-7 w-auto md:h-8" />
+            </a>
+          ) : (
+            <Link href="/" aria-label="MAISON, home page" onClick={closeMenu} className="shrink-0">
+              <Wordmark className="h-7 w-auto md:h-8" />
+            </Link>
+          )}
 
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-10">
             {NAV_LINKS.map((link) => (
-              <NavLink key={link.href} href={link.href} current={current === link.href}>
+              <NavLink key={sectionUrl(link.section)} href={sectionUrl(link.section)} current={pathname === "/" && current === sectionUrl(link.section)}>
                 {link.label}
               </NavLink>
             ))}
@@ -131,9 +143,9 @@ export function SiteNav() {
 
           <div className="flex items-center gap-4 md:gap-6">
             <Magnetic className="hidden md:block">
-              <a href={RESERVE_HREF} className="btn-maison">
+              <Link href={RESERVE_HREF} className="btn-maison">
                 Reserve a Table
-              </a>
+              </Link>
             </Magnetic>
             <button
               ref={toggleRef}
@@ -176,8 +188,8 @@ export function SiteNav() {
         <nav aria-label="Mobile" className="flex flex-col">
           {NAV_LINKS.map((link, index) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={sectionUrl(link.section)}
+              href={sectionUrl(link.section)}
               onClick={closeMenu}
               tabIndex={open ? 0 : -1}
               style={{ transitionDelay: open ? `${120 + index * 70}ms` : "0ms" }}
@@ -191,7 +203,7 @@ export function SiteNav() {
         </nav>
 
         <div className="mt-auto">
-          <a
+          <Link
             href={RESERVE_HREF}
             onClick={closeMenu}
             tabIndex={open ? 0 : -1}
@@ -199,7 +211,7 @@ export function SiteNav() {
             style={goldAccent}
           >
             Reserve a Table
-          </a>
+          </Link>
         </div>
       </div>
     </>

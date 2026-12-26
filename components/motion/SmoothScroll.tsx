@@ -57,7 +57,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     // Web fonts change text heights, so measure the scroll positions again once they are in.
     let active = true;
     document.fonts.ready.then(() => {
-      if (active) ScrollTrigger.refresh();
+      if (!active) return;
+      ScrollTrigger.refresh();
+      // Arriving from another page at /#section: go there again now that heights are final.
+      const target = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
+      if (target) lenis.scrollTo(target, { immediate: true, force: true });
     });
 
     return () => {

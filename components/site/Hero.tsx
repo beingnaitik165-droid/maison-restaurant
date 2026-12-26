@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -123,9 +124,9 @@ export function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-12">
               <Magnetic className="hero-cta">
-                <a href="#reserve" className="btn-maison">
+                <Link href="/reserve" className="btn-maison">
                   Reserve a Table
-                </a>
+                </Link>
               </Magnetic>
               <a
                 href="#menu"

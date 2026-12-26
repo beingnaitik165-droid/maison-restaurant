@@ -1,14 +1,19 @@
+import Link from "next/link";
 import { FooterSignature } from "./FooterSignature";
 import { Wordmark } from "./Wordmark";
+
+const LINK_STYLE =
+  "text-label uppercase tracking-[var(--text-label--letter-spacing)] text-ivory-100/70 transition-colors duration-[var(--duration-ui)] ease-maison hover:text-gold-300 focus-visible:text-gold-300";
 
 /* Fixed at build time. Update when the site is republished in a new year. */
 const COPYRIGHT_YEAR = 2026;
 
 const FOOTER_LINKS = [
-  { label: "Our Story", href: "#story" },
-  { label: "Menu", href: "#menu" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "Reserve", href: "#reserve" },
+  { label: "Our Story", href: "/#story" },
+  { label: "Menu", href: "/#menu" },
+  { label: "Experiences", href: "/#experiences" },
+  { label: "Reserve", href: "/reserve" },
+  { label: "Your reservation", href: "/reserve/manage" },
 ] as const;
 
 export function SiteFooter() {
@@ -20,15 +25,18 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer" className="flex flex-wrap gap-x-10 gap-y-4">
-          {FOOTER_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-label uppercase tracking-[var(--text-label--letter-spacing)] text-ivory-100/70 transition-colors duration-[var(--duration-ui)] ease-maison hover:text-gold-300 focus-visible:text-gold-300"
-            >
-              {link.label}
-            </a>
-          ))}
+          {FOOTER_LINKS.map((link) =>
+            // Links to a #section stay plain so smooth scrolling can handle them on the home page.
+            link.href.includes("#") ? (
+              <a key={link.href} href={link.href} className={LINK_STYLE}>
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} href={link.href} className={LINK_STYLE}>
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
       </div>
 
