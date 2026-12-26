@@ -13,12 +13,12 @@ In Supabase, open **SQL Editor**, start a new query, paste one whole file, press
 |---|---|
 | `20261226000000_reservations.sql` | Tables and reservations. **Skip it if you have run it before.** To check: **Table Editor** already shows `reservations`. |
 | `20261226100000_operations.sql` | Roles, orders, kitchen, bills, payments, shifts, history, security rules |
-| `20261226110000_menu.sql` | 8 categories and 78 dishes |
+| `20261226110000_menu.sql` | 8 categories and 72 dishes |
 
 The second and third files are all-or-nothing: if one fails, nothing from it is kept. They delete no tables and no data.
 Take a backup first if there are real reservations (**Database > Backups**, or export the `reservations` table as CSV).
 
-**Check:** `menu_items` has 78 rows, and `restaurant_tables` has 22 with a new `state` column.
+**Check:** `menu_items` has 72 rows, and `restaurant_tables` has 22 with a new `state` column.
 
 ## 2. Keys
 

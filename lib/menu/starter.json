@@ -328,24 +328,6 @@
     "options": []
    },
    {
-    "id": "malai-kofta",
-    "slug": "malai-kofta",
-    "name": "Malai Kofta",
-    "description": "Soft paneer dumplings in a silky, creamy gravy.",
-    "price": 47500,
-    "diet": "veg",
-    "allergens": [
-     "Dairy",
-     "Nuts",
-     "Gluten"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
-    "options": []
-   },
-   {
     "id": "butter-chicken",
     "slug": "butter-chicken",
     "name": "Butter Chicken",
@@ -720,24 +702,6 @@
     "options": []
    },
    {
-    "id": "chicken-fried-rice",
-    "slug": "chicken-fried-rice",
-    "name": "Chicken Fried Rice",
-    "description": "Wok-fried rice with chicken, egg and spring onion.",
-    "price": 42500,
-    "diet": "non_veg",
-    "allergens": [
-     "Soy",
-     "Gluten",
-     "Egg"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
-    "options": []
-   },
-   {
     "id": "chilli-paneer",
     "slug": "chilli-paneer",
     "name": "Chilli Paneer",
@@ -807,45 +771,6 @@
     "available": true,
     "imageUrl": "https://images.unsplash.com/photo-1795268587717-b2c1c6f4092d?w=1600&q=85&fm=jpg&fit=max",
     "imageCredit": "Marshalok Brend, https://unsplash.com/photos/FTlqdeysfAU",
-    "options": []
-   },
-   {
-    "id": "sushi-vegetable-roll",
-    "slug": "sushi-vegetable-roll",
-    "name": "Sushi Vegetable Roll",
-    "description": "Seasoned rice and crisp vegetables rolled in nori.",
-    "price": 49500,
-    "diet": "veg",
-    "allergens": [
-     "Soy",
-     "Sesame",
-     "Gluten"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
-    "options": []
-   },
-   {
-    "id": "sushi-california-roll",
-    "slug": "sushi-california-roll",
-    "name": "Sushi California Roll",
-    "description": "Crab, avocado and cucumber rolled in seasoned rice.",
-    "price": 62500,
-    "diet": "non_veg",
-    "allergens": [
-     "Shellfish",
-     "Fish",
-     "Soy",
-     "Sesame",
-     "Egg",
-     "Gluten"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
     "options": []
    }
   ]
@@ -1117,41 +1042,6 @@
     "available": true,
     "imageUrl": "https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?w=1600&q=85&fm=jpg&fit=max",
     "imageCredit": "Anish Takke, https://unsplash.com/photos/wZjJYDw39o4",
-    "options": []
-   },
-   {
-    "id": "rasmalai",
-    "slug": "rasmalai",
-    "name": "Rasmalai",
-    "description": "Soft paneer discs in saffron milk with pistachio.",
-    "price": 27500,
-    "diet": "veg",
-    "allergens": [
-     "Dairy",
-     "Nuts"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
-    "options": []
-   },
-   {
-    "id": "shahi-tukda",
-    "slug": "shahi-tukda",
-    "name": "Shahi Tukda",
-    "description": "Crisp fried bread soaked in saffron milk, with nuts.",
-    "price": 32500,
-    "diet": "veg",
-    "allergens": [
-     "Gluten",
-     "Dairy",
-     "Nuts"
-    ],
-    "allergensChecked": false,
-    "available": true,
-    "imageUrl": null,
-    "imageCredit": "",
     "options": []
    },
    {
