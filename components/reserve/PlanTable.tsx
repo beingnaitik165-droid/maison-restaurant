@@ -1,7 +1,10 @@
 import type { DiningTable } from "@/lib/reservations/layout";
+import type { FloorStatus } from "@/lib/staff/types";
 
 /** "unknown" is used while availability is loading or not connected; "unsuitable" when the party doesn't fit. */
 export type DisplayStatus = "available" | "reserved" | "unavailable" | "unsuitable" | "unknown";
+/** Staff see more states than guests do (see lib/staff/types). Each has its own ring in globals.css. */
+export type PlanStatus = DisplayStatus | FloorStatus;
 
 type Seat = { x: number; y: number; facing: number };
 
@@ -85,7 +88,7 @@ const SURFACE: Record<DiningTable["area"], { fill: string; label: string }> = {
 
 type PlanTableProps = {
   table: DiningTable;
-  status: DisplayStatus;
+  status: PlanStatus;
   selected: boolean;
   label: string;
   onSelect: (id: string) => void;

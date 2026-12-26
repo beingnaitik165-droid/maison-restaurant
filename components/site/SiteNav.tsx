@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { useSmoothScroll } from "@/components/motion/SmoothScroll";
+import { isStaffPath, useSmoothScroll } from "@/components/motion/SmoothScroll";
 import { Wordmark } from "./Wordmark";
 
 const NAV_LINKS = [
@@ -113,6 +113,9 @@ export function SiteNav() {
   }, [open, lock, unlock]);
 
   const closeMenu = () => setOpen(false);
+
+  // The staff area has its own navigation.
+  if (isStaffPath(pathname)) return null;
 
   const headerTone: Tone = open ? "dark" : tone;
 

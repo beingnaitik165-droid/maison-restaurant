@@ -10,6 +10,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 type SmoothScrollControls = {
@@ -26,6 +27,9 @@ export function useSmoothScroll() {
   return useContext(SmoothScrollContext);
 }
 
+/** Staff screens are tools: they scroll natively and have their own navigation. */
+export const isStaffPath = (path: string) => /^\/(staff|admin)(\/|$)/.test(path);
+
 /* Expo-out curve, close to the MAISON easing (0.22, 1, 0.36, 1). */
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
@@ -36,9 +40,10 @@ const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const staff = isStaffPath(usePathname());
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (staff || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -71,7 +76,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [staff]);
 
   const lock = useCallback(() => {
     if (lenisRef.current) lenisRef.current.stop();

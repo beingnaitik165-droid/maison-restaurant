@@ -10,7 +10,7 @@ const COPYRIGHT_YEAR = 2026;
 
 const FOOTER_LINKS = [
   { label: "Our Story", href: "/#story" },
-  { label: "Menu", href: "/#menu" },
+  { label: "Menu", href: "/menu" },
   { label: "Experiences", href: "/#experiences" },
   { label: "Reserve", href: "/reserve" },
   { label: "Your reservation", href: "/reserve/manage" },

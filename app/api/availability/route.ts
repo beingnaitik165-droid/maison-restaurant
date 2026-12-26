@@ -13,12 +13,16 @@ export async function GET(request: NextRequest) {
     return Response.json({ code: "INVALID_TIME" }, { status: 400, ...noStore });
   }
 
-  const result = await callDatabase<{ table_id: string; status: TableStatus }[]>("table_availability", { p_date: date, p_time: time });
+  const [result, seats] = await Promise.all([
+    callDatabase<{ table_id: string; status: TableStatus }[]>("table_availability", { p_date: date, p_time: time }),
+    // How many people each table takes, if a manager has changed it. The plan has the usual numbers.
+    callDatabase<Record<string, [number, number]>>("table_seats"),
+  ]);
   if (!result.ok) {
     const status = result.code === "NOT_CONNECTED" || result.code === "UNREACHABLE" || result.code === "UNKNOWN" ? 503 : 400;
     return Response.json({ code: result.code, message: result.message }, { status, ...noStore });
   }
 
   const tables: Availability = Object.fromEntries(result.data.map((row) => [row.table_id, row.status]));
-  return Response.json({ tables }, noStore);
+  return Response.json({ tables, seats: seats.ok ? seats.data : null }, noStore);
 }

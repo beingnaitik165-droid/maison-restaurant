@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CinematicPhoto } from "@/components/motion/CinematicPhoto";
 import { RevealText } from "@/components/motion/RevealText";
@@ -90,6 +91,9 @@ export function Menu() {
 
         <p className="mt-16 max-w-md border-t border-ivory-100/20 pt-8 text-body text-ivory-100/80 lg:mb-[16svh] lg:mt-0">
           The menu changes with the season. Please tell us about any allergies when you reserve.
+          <Link href="/menu" className="btn-maison mt-8 flex w-fit">
+            See the full menu
+          </Link>
         </p>
       </div>
     </section>

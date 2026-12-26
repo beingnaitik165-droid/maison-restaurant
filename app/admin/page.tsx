@@ -1,117 +1,118 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { NotForYou, PageHead, Problem } from "@/components/staff/StaffShell";
 import { formatDate, isRealDate, restaurantDate } from "@/lib/reservations/config";
-import { AREAS, tableById } from "@/lib/reservations/layout";
-import type { SavedReservation } from "@/lib/reservations/types";
-import { currentUserIsStaff } from "@/lib/server/staff";
-import { callDatabase, isConnected } from "@/lib/server/supabase";
-import { signOut } from "./actions";
-import { SignInForm, StatusButtons, TableToggle } from "./forms";
+import { addDays, hours, plural, rupees } from "@/lib/staff/format";
+import { ROLES, type Role } from "@/lib/staff/roles";
+import { METHODS } from "@/lib/staff/types";
+import { allowed, asStaff } from "@/lib/server/staff";
 
-export const metadata: Metadata = { title: "Reservation book — MAISON", robots: { index: false, follow: false } };
-
-type Day = {
-  reservations: (SavedReservation & { id: string; phone: string })[];
-  tables: { id: string; seats: number; active: boolean }[];
+type Report = {
+  bills: number; guests: number; gross: number; discounts: number; serviceCharge: number; tax: number; billed: number; refunded: number;
+  days: { date: string; bills: number; total: number; refunded: number }[];
+  methods: { method: keyof typeof METHODS; received: number | null; refunded: number }[];
+  categories: { name: string; quantity: number; amount: number }[];
+  dishes: { name: string; quantity: number; amount: number }[];
+  staff: { id: string; name: string; role: Role; tables: number; orders: number; minutes: number }[];
 };
 
-export default function AdminPage({ searchParams }: PageProps<"/admin">) {
-  return (
-    <main id="main" data-tone="dark" className="surface-ink min-h-svh px-[var(--spacing-gutter)] pb-24 pt-36 lg:pt-44">
-      <div className="mx-auto max-w-[var(--container-maison)]">
-        <Suspense fallback={<p className="text-body-lg text-ivory-100/80">Opening the book…</p>}>
-          <Book searchParams={searchParams} />
-        </Suspense>
-      </div>
-    </main>
-  );
+const PERIODS = { day: "Day", week: "Week", month: "Month" } as const;
+
+function range(period: keyof typeof PERIODS, date: string) {
+  if (period === "day") return [date, date];
+  if (period === "week") {
+    const monday = addDays(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
+    return [monday, addDays(monday, 6)];
+  }
+  const first = `${date.slice(0, 7)}-01`;
+  return [first, addDays(`${addDays(first, 32).slice(0, 7)}-01`, -1)];
 }
 
-async function Book({ searchParams }: Pick<PageProps<"/admin">, "searchParams">) {
+export default async function ReportsPage({ searchParams }: PageProps<"/admin">) {
   const query = await searchParams;
-
-  if (!isConnected) {
-    return <p className="max-w-xl text-body-lg">Reservations aren&rsquo;t connected to a database yet. Follow supabase/README.md to set it up.</p>;
-  }
-  if (!(await currentUserIsStaff())) {
-    return (
-      <>
-        <h1 className="type-statement mb-12">Staff sign-in</h1>
-        <SignInForm />
-      </>
-    );
-  }
-
-  const asked = typeof query.date === "string" ? query.date : "";
-  const date = isRealDate(asked) ? asked : restaurantDate();
-  const result = await callDatabase<Day>("staff_day", { p_date: date });
-  if (!result.ok) return <p role="alert">{result.message}</p>;
-
-  const { reservations, tables } = result.data;
-  const live = reservations.filter((item) => item.status === "confirmed" || item.status === "seated");
-  const nextDay = (days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+  if (!(await allowed("manage"))) return <NotForYou />;
+  const period = typeof query.period === "string" && query.period in PERIODS ? (query.period as keyof typeof PERIODS) : "day";
+  const today = restaurantDate();
+  const date = typeof query.date === "string" && isRealDate(query.date) ? query.date : today;
+  const [from, to] = range(period, date);
+  const report = await asStaff<Report>("sales_report", { p_from: from, p_to: to });
+  if (!report.ok) return <Problem message={report.message} />;
+  const { data } = report;
+  const net = data.billed - data.refunded;
+  const highest = Math.max(1, ...data.days.map((day) => day.total));
+  const link = (next: string, to: string = period) => `/admin?period=${to}&date=${next}`;
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-8">
-        <div>
-          <p className="eyebrow">Reservation book</p>
-          <h1 className="type-statement mt-4">{formatDate(date)}</h1>
-          <p className="mt-4 text-body-lg text-ivory-100/80">
-            {live.length} {live.length === 1 ? "reservation" : "reservations"}, {live.reduce((sum, item) => sum + item.guests, 0)} guests
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link className="area-chip" href={`/admin?date=${nextDay(-1)}`}>Previous day</Link>
-          <Link className="area-chip" href="/admin">Today</Link>
-          <Link className="area-chip" href={`/admin?date=${nextDay(1)}`}>Next day</Link>
-          <form action={signOut}>
-            <button className="area-chip">Sign out</button>
-          </form>
-        </div>
-      </div>
+      <PageHead title="Reports" note={from === to ? formatDate(from) : `${formatDate(from, "short")} to ${formatDate(to, "short")}`}>
+        {(Object.keys(PERIODS) as (keyof typeof PERIODS)[]).map((item) => (
+          <Link key={item} href={link(date, item)} className="area-chip aria-[current]:border-gold-300 aria-[current]:text-gold-300" aria-current={item === period ? "true" : undefined}>{PERIODS[item]}</Link>
+        ))}
+        <Link className="area-chip" href={link(addDays(from, -1))}>Earlier</Link>
+        {to < today && <Link className="area-chip" href={link(addDays(to, 1))}>Later</Link>}
+      </PageHead>
 
-      {reservations.length === 0 ? (
-        <p className="mt-16 border-t border-ivory-100/15 pt-8 text-body-lg text-ivory-100/80">No reservations for this day.</p>
-      ) : (
-        <ul className="mt-16 border-t border-ivory-100/15">
-          {reservations.map((item) => {
-            const table = tableById(item.tableId);
-            const over = item.status === "cancelled" || item.status === "no_show";
-            return (
-              <li key={item.id} className="grid gap-x-8 gap-y-4 border-b border-ivory-100/15 py-6 text-body lg:grid-cols-[5rem_1.2fr_1.5fr_16rem] lg:items-start">
-                <p className="font-display text-3xl leading-none">{item.time}</p>
-                <div>
-                  <p className={`text-body-lg ${over ? "line-through opacity-70" : ""}`}>
-                    {item.name}, {item.guests} {item.guests === 1 ? "guest" : "guests"}
-                  </p>
-                  <p className="mt-1 text-ivory-100/70">
-                    {item.tableId}
-                    {table && ` · ${AREAS[table.area].name}`} · {item.status.replace("_", "-")}
-                  </p>
-                </div>
-                <div className="break-words text-ivory-100/80">
-                  <p>
-                    {item.phone} · {item.email}
-                  </p>
-                  <p className="mt-1 text-ivory-100/60">{item.reference}</p>
-                  {item.specialRequests && <p className="mt-3 border-l border-gold-300/60 pl-4 text-ivory-100">{item.specialRequests}</p>}
-                </div>
-                <StatusButtons id={item.id} status={item.status} who={`${item.name} at ${item.time}`} />
-              </li>
-            );
-          })}
-        </ul>
+      <dl className="staff-figures">
+        <Figure label="Sales after refunds" value={rupees(net)} note={data.refunded ? `${rupees(data.billed)} billed, ${rupees(data.refunded)} refunded` : "No refunds"} />
+        <Figure label="Paid bills" value={String(data.bills)} note={data.bills ? `${rupees(Math.round(data.billed / data.bills))} on average` : "None yet"} />
+        <Figure label="Guests" value={String(data.guests)} note={data.guests ? `${rupees(Math.round(data.billed / data.guests))} each` : "None yet"} />
+        <Figure label="GST collected" value={rupees(data.tax)} note="Before any refunds. Check with your accountant." />
+        <Figure label="Discounts" value={rupees(data.discounts)} note={data.serviceCharge ? `Service charge ${rupees(data.serviceCharge)}` : "No service charge"} />
+      </dl>
+
+      {data.days.length > 1 && (
+        <section className="mt-14">
+          <h2 className="staff-heading">Day by day</h2>
+          <table className="staff-table">
+            <thead><tr><th scope="col">Day</th><th scope="col" className="w-1/2">Sales</th><th scope="col" data-number>Bills</th><th scope="col" data-number>Total</th></tr></thead>
+            <tbody>
+              {data.days.filter((day) => day.date <= today).map((day) => (
+                <tr key={day.date}>
+                  <td><Link href={`/admin?period=day&date=${day.date}`} className="hover:text-gold-300">{formatDate(day.date, "short")}</Link></td>
+                  <td><span aria-hidden="true" className="block h-3 bg-gold-300" style={{ width: `${(day.total / highest) * 100}%` }} /></td>
+                  <td data-number>{day.bills}</td>
+                  <td data-number>{rupees(day.total)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
       )}
 
-      <h2 className="eyebrow mt-20">Tables in service</h2>
-      <p className="mt-3 text-body text-ivory-100/70">Press a table to take it out of service or bring it back. Existing reservations are kept.</p>
-      <div className="mt-6 flex flex-wrap gap-2">
-        {tables.map((table) => (
-          <TableToggle key={table.id} id={table.id} active={table.active} />
-        ))}
+      <div className="mt-14 grid gap-14 xl:grid-cols-2">
+        <Table title="Payments" head={["Method", "Received", "Refunded"]} rows={data.methods.map((item) => [METHODS[item.method], rupees(item.received ?? 0), rupees(item.refunded)])} />
+        <Table title="Best sellers" head={["Dish", "Sold", "Before tax"]} rows={data.dishes.map((item) => [item.name, String(item.quantity), rupees(item.amount)])} />
+        <Table title="By category" head={["Category", "Sold", "Before tax"]} rows={data.categories.map((item) => [item.name, String(item.quantity), rupees(item.amount)])} />
+        <Table title="Team" head={["Name", "Tables", "Orders", "Hours"]} rows={data.staff.filter((item) => item.tables || item.orders || item.minutes).map((item) => [`${item.name}, ${ROLES[item.role].toLowerCase()}`, String(item.tables), String(item.orders), hours(item.minutes)])} />
       </div>
+      <p className="mt-10 max-w-2xl text-sm text-ivory-100/65">
+        Sales count on the day a bill is fully paid, and refunds on the day they are recorded. {plural(data.bills, "bill")} in this report.
+      </p>
     </>
+  );
+}
+
+function Figure({ label, value, note }: { label: string; value: string; note: string }) {
+  return (
+    <div>
+      <dt className="text-sm text-ivory-100/70">{label}</dt>
+      <dd className="staff-figure mt-2">{value}</dd>
+      <dd className="mt-3 text-sm text-ivory-100/70">{note}</dd>
+    </div>
+  );
+}
+
+function Table({ title, head, rows }: { title: string; head: string[]; rows: string[][] }) {
+  return (
+    <section>
+      <h2 className="staff-heading">{title}</h2>
+      {rows.length === 0 ? (
+        <p className="text-body text-ivory-100/70">Nothing in this period.</p>
+      ) : (
+        <table className="staff-table">
+          <thead><tr>{head.map((cell, index) => <th key={cell} scope="col" data-number={index > 0 || undefined}>{cell}</th>)}</tr></thead>
+          <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={index} data-number={index > 0 || undefined}>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      )}
+    </section>
   );
 }

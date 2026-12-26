@@ -1,0 +1,1378 @@
+[
+ {
+  "id": "starters",
+  "slug": "starters",
+  "name": "Starters",
+  "position": 1,
+  "items": [
+   {
+    "id": "truffle-mushroom-croquettes",
+    "slug": "truffle-mushroom-croquettes",
+    "name": "Truffle Mushroom Croquettes",
+    "description": "Crisp, golden croquettes with a soft mushroom and truffle centre.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1683694062041-cc62c5390b13?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Ronald Vargas, https://unsplash.com/photos/nRhHYzybDCE",
+    "options": []
+   },
+   {
+    "id": "paneer-tikka-royale",
+    "slug": "paneer-tikka-royale",
+    "name": "Paneer Tikka Royale",
+    "description": "Paneer in spiced yoghurt, charred in the tandoor with peppers and onion.",
+    "price": 39500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Viktor Forgacs, https://unsplash.com/photos/WmKXu-bzygo",
+    "options": []
+   },
+   {
+    "id": "crispy-lotus-stem",
+    "slug": "crispy-lotus-stem",
+    "name": "Crispy Lotus Stem",
+    "description": "Thin slices of lotus stem, fried crisp and tossed in a sweet chilli glaze.",
+    "price": 37500,
+    "diet": "veg",
+    "allergens": [
+     "Soy",
+     "Sesame",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1704384009560-2b321c938d38?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "C Cai, https://unsplash.com/photos/qOqQvxQvABI",
+    "options": []
+   },
+   {
+    "id": "dahi-kebab",
+    "slug": "dahi-kebab",
+    "name": "Dahi Kebab",
+    "description": "Hung-curd patties, crisp outside and creamy within.",
+    "price": 37500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Gluten",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1683533678036-46ec6a0163d9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Ananthan Chithiraikani, https://unsplash.com/photos/M3pTx74AH6M",
+    "options": []
+   },
+   {
+    "id": "chicken-malai-tikka",
+    "slug": "chicken-malai-tikka",
+    "name": "Chicken Malai Tikka",
+    "description": "Chicken in cream, cheese and cardamom, cooked slowly over charcoal.",
+    "price": 49500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1781332150932-e4af32932ee9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Zayed Ahmed Zadu, https://unsplash.com/photos/mYVRRpKA94U",
+    "options": []
+   },
+   {
+    "id": "chicken-tikka",
+    "slug": "chicken-tikka",
+    "name": "Chicken Tikka",
+    "description": "Chicken in red chilli and yoghurt, smoky from the tandoor.",
+    "price": 47500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1781332146555-5507a0fc9bc9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Zayed Ahmed Zadu, https://unsplash.com/photos/0hnVMVaDaNM",
+    "options": []
+   },
+   {
+    "id": "peri-peri-chicken-wings",
+    "slug": "peri-peri-chicken-wings",
+    "name": "Peri Peri Chicken Wings",
+    "description": "Roasted wings in a hot, sharp peri peri sauce.",
+    "price": 44500,
+    "diet": "non_veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Atharva Tulsi, https://unsplash.com/photos/Yh9Ut4d3K0A",
+    "options": []
+   },
+   {
+    "id": "prawn-tempura",
+    "slug": "prawn-tempura",
+    "name": "Prawn Tempura",
+    "description": "Prawns in a light, crisp batter with a dipping sauce.",
+    "price": 59500,
+    "diet": "non_veg",
+    "allergens": [
+     "Shellfish",
+     "Gluten",
+     "Egg",
+     "Soy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1579887829114-282b4fa31072?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Jonathan Borba, https://unsplash.com/photos/38rJiPghUto",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "soups-and-salads",
+  "slug": "soups-and-salads",
+  "name": "Soups and Salads",
+  "position": 2,
+  "items": [
+   {
+    "id": "cream-of-mushroom-soup",
+    "slug": "cream-of-mushroom-soup",
+    "name": "Cream of Mushroom Soup",
+    "description": "Slow-cooked mushrooms blended smooth and finished with cream.",
+    "price": 27500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1659603851579-17755833517e?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Green And Great, https://unsplash.com/photos/auTqcVC96X4",
+    "options": []
+   },
+   {
+    "id": "roasted-tomato-basil-soup",
+    "slug": "roasted-tomato-basil-soup",
+    "name": "Roasted Tomato Basil Soup",
+    "description": "Oven-roasted tomatoes and fresh basil.",
+    "price": 27500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1629978444632-9f63ba0eff47?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Julia Kicova, https://unsplash.com/photos/Qct8v6wdyRs",
+    "options": []
+   },
+   {
+    "id": "sweet-corn-chicken-soup",
+    "slug": "sweet-corn-chicken-soup",
+    "name": "Sweet Corn Chicken Soup",
+    "description": "A light broth with sweet corn and shredded chicken.",
+    "price": 29500,
+    "diet": "non_veg",
+    "allergens": [
+     "Egg",
+     "Soy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1665594051407-7385d281ad76?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Keesha's Kitchen, https://unsplash.com/photos/gDwy_JEoz8k",
+    "options": []
+   },
+   {
+    "id": "classic-caesar-salad",
+    "slug": "classic-caesar-salad",
+    "name": "Classic Caesar Salad",
+    "description": "Crisp romaine, croutons and parmesan in a classic Caesar dressing.",
+    "price": 37500,
+    "diet": "non_veg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg",
+     "Fish",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1746211108786-ca20c8f80ecd?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Cliffer Rebelo, https://unsplash.com/photos/UdLsLK_KFLw",
+    "options": []
+   },
+   {
+    "id": "greek-garden-salad",
+    "slug": "greek-garden-salad",
+    "name": "Greek Garden Salad",
+    "description": "Tomato, cucumber, olives and feta with olive oil and oregano.",
+    "price": 34500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1778449532114-430396ada55b?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Shoeib Abolhassani, https://unsplash.com/photos/25SHQMgsWEQ",
+    "options": []
+   },
+   {
+    "id": "burrata-caprese-salad",
+    "slug": "burrata-caprese-salad",
+    "name": "Burrata Caprese Salad",
+    "description": "Creamy burrata with ripe tomatoes, basil and olive oil.",
+    "price": 52500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1649400454485-b8ad827f929d?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Paras Kapoor, https://unsplash.com/photos/NNTV0JhNmis",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "indian-main-course",
+  "slug": "indian-main-course",
+  "name": "Indian Main Course",
+  "position": 3,
+  "items": [
+   {
+    "id": "paneer-lababdar",
+    "slug": "paneer-lababdar",
+    "name": "Paneer Lababdar",
+    "description": "Paneer in a rich tomato and onion gravy.",
+    "price": 47500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1642821369314-100fece91d3c?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Anil Sharma, https://unsplash.com/photos/q0LIv3Vd_ss",
+    "options": []
+   },
+   {
+    "id": "dal-makhani",
+    "slug": "dal-makhani",
+    "name": "Dal Makhani",
+    "description": "Black lentils simmered for hours with butter and cream.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1789983665266-f1a6ea13b311?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Chetanya Sharma, https://unsplash.com/photos/WR13Tw8gmsA",
+    "options": []
+   },
+   {
+    "id": "shahi-paneer",
+    "slug": "shahi-paneer",
+    "name": "Shahi Paneer",
+    "description": "Paneer in a mild, creamy sauce scented with cardamom.",
+    "price": 47500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Kalyani Akella, https://unsplash.com/photos/vgTntT8PmIM",
+    "options": []
+   },
+   {
+    "id": "vegetable-korma",
+    "slug": "vegetable-korma",
+    "name": "Vegetable Korma",
+    "description": "Seasonal vegetables in a gentle, fragrant korma.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1708782344198-3c8ea86e6df4?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Rimsha Noor, https://unsplash.com/photos/UyOO2E8Ap-Y",
+    "options": []
+   },
+   {
+    "id": "malai-kofta",
+    "slug": "malai-kofta",
+    "name": "Malai Kofta",
+    "description": "Soft paneer dumplings in a silky, creamy gravy.",
+    "price": 47500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Nuts",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   },
+   {
+    "id": "butter-chicken",
+    "slug": "butter-chicken",
+    "name": "Butter Chicken",
+    "description": "Tandoori chicken in a smooth tomato and butter sauce.",
+    "price": 59500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1772730064951-89b427965dbc?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Mohammad Fahim, https://unsplash.com/photos/GOw8q6bRTRM",
+    "options": []
+   },
+   {
+    "id": "chicken-tikka-masala",
+    "slug": "chicken-tikka-masala",
+    "name": "Chicken Tikka Masala",
+    "description": "Charred chicken tikka in a spiced tomato masala.",
+    "price": 59500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1708782344490-9026aaa5eec7?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Rimsha Noor, https://unsplash.com/photos/tsQhEvzU6MQ",
+    "options": []
+   },
+   {
+    "id": "chicken-lababdar",
+    "slug": "chicken-lababdar",
+    "name": "Chicken Lababdar",
+    "description": "Chicken in a thick onion and tomato gravy.",
+    "price": 57500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1764304733301-3a9f335f0c67?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Kalindu Waranga, https://unsplash.com/photos/VtNLbOAeO68",
+    "options": []
+   },
+   {
+    "id": "mutton-rogan-josh",
+    "slug": "mutton-rogan-josh",
+    "name": "Mutton Rogan Josh",
+    "description": "Slow-braised mutton with Kashmiri chilli and whole spices.",
+    "price": 69500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1545247181-516773cae754?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Daily Slowdown, https://unsplash.com/photos/7-TOCB28rms",
+    "options": []
+   },
+   {
+    "id": "mutton-biryani",
+    "slug": "mutton-biryani",
+    "name": "Mutton Biryani",
+    "description": "Long-grain rice layered with tender mutton, saffron and fried onions.",
+    "price": 62500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1716550781939-beb7d7247aae?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Sarabjeet Singh, https://unsplash.com/photos/q29oNjt3sEQ",
+    "options": []
+   },
+   {
+    "id": "chicken-dum-biryani",
+    "slug": "chicken-dum-biryani",
+    "name": "Chicken Dum Biryani",
+    "description": "Chicken and basmati rice sealed and steamed together.",
+    "price": 52500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Mario Raj, https://unsplash.com/photos/ysmeQt1dzcw",
+    "options": []
+   },
+   {
+    "id": "vegetable-dum-biryani",
+    "slug": "vegetable-dum-biryani",
+    "name": "Vegetable Dum Biryani",
+    "description": "Vegetables and basmati rice sealed and steamed with whole spices.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1708782345014-db93ddd5608f?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Rimsha Noor, https://unsplash.com/photos/YYr8yyr3U34",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "italian-and-continental",
+  "slug": "italian-and-continental",
+  "name": "Italian and Continental",
+  "position": 4,
+  "items": [
+   {
+    "id": "penne-alfredo",
+    "slug": "penne-alfredo",
+    "name": "Penne Alfredo",
+    "description": "Penne in a parmesan and cream sauce.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1662478839788-7d2898ca66cf?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Mikey Frost, https://unsplash.com/photos/MrF-8OqMyQw",
+    "options": []
+   },
+   {
+    "id": "spaghetti-aglio-e-olio",
+    "slug": "spaghetti-aglio-e-olio",
+    "name": "Spaghetti Aglio e Olio",
+    "description": "Spaghetti with garlic, chilli and good olive oil.",
+    "price": 39500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1630563775062-bbaf8ad3d73c?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Helen Van, https://unsplash.com/photos/i9lPk8PJCZg",
+    "options": []
+   },
+   {
+    "id": "truffle-mushroom-pasta",
+    "slug": "truffle-mushroom-pasta",
+    "name": "Truffle Mushroom Pasta",
+    "description": "Pasta with mushrooms, cream and truffle.",
+    "price": 52500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Eaters Collective, https://unsplash.com/photos/ddZYOtZUnBk",
+    "options": []
+   },
+   {
+    "id": "arrabbiata-pasta",
+    "slug": "arrabbiata-pasta",
+    "name": "Arrabbiata Pasta",
+    "description": "Pasta in a fiery tomato and garlic sauce.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1673971372358-769a28fa4c81?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Fatemeh Rz, https://unsplash.com/photos/iXzStLbERMk",
+    "options": []
+   },
+   {
+    "id": "margherita-pizza",
+    "slug": "margherita-pizza",
+    "name": "Margherita Pizza",
+    "description": "Tomato, mozzarella and basil.",
+    "price": 42500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1564936281291-294551497d81?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Louis Hansel, https://unsplash.com/photos/cC0_UO1Obg4",
+    "options": []
+   },
+   {
+    "id": "four-cheese-pizza",
+    "slug": "four-cheese-pizza",
+    "name": "Four Cheese Pizza",
+    "description": "Four melted cheeses on a crisp base.",
+    "price": 57500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1732223229355-95a1433404bf?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Artem Mihailov, https://unsplash.com/photos/7wM-Ad3p56E",
+    "options": []
+   },
+   {
+    "id": "farmhouse-pizza",
+    "slug": "farmhouse-pizza",
+    "name": "Farmhouse Pizza",
+    "description": "Peppers, onion, mushroom, tomato and mozzarella.",
+    "price": 49500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1625401514458-6c8a5e7d55da?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Pranjall Kumar, https://unsplash.com/photos/BAxltdUdVsc",
+    "options": []
+   },
+   {
+    "id": "bbq-chicken-pizza",
+    "slug": "bbq-chicken-pizza",
+    "name": "BBQ Chicken Pizza",
+    "description": "Barbecue chicken, onion and mozzarella.",
+    "price": 59500,
+    "diet": "non_veg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Chad Montano, https://unsplash.com/photos/MqT0asuoIcU",
+    "options": []
+   },
+   {
+    "id": "classic-veg-burger",
+    "slug": "classic-veg-burger",
+    "name": "Classic Veg Burger",
+    "description": "A crisp vegetable patty with lettuce, tomato and house sauce.",
+    "price": 37500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Sesame",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1788601405384-c749fb2147f9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Zoshua Colah, https://unsplash.com/photos/mBdGdycNse8",
+    "options": []
+   },
+   {
+    "id": "gourmet-chicken-burger",
+    "slug": "gourmet-chicken-burger",
+    "name": "Gourmet Chicken Burger",
+    "description": "Chicken with cheese, lettuce and house sauce in a toasted bun.",
+    "price": 47500,
+    "diet": "non_veg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg",
+     "Sesame",
+     "Mustard"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Eiliv Aceron, https://unsplash.com/photos/5nvt9BrLaAc",
+    "options": []
+   },
+   {
+    "id": "grilled-chicken-steak",
+    "slug": "grilled-chicken-steak",
+    "name": "Grilled Chicken Steak",
+    "description": "Grilled chicken breast with vegetables and pan sauce.",
+    "price": 69500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy",
+     "Celery"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Sam Moghadam, https://unsplash.com/photos/VpOpy6QrDrs",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "asian-specialities",
+  "slug": "asian-specialities",
+  "name": "Asian Specialities",
+  "position": 5,
+  "items": [
+   {
+    "id": "vegetable-hakka-noodles",
+    "slug": "vegetable-hakka-noodles",
+    "name": "Vegetable Hakka Noodles",
+    "description": "Wok-tossed noodles with crunchy vegetables.",
+    "price": 34500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Soy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1617622141675-d3005b9067c5?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Shree Iyer, https://unsplash.com/photos/sD2InRYbjBw",
+    "options": []
+   },
+   {
+    "id": "chicken-hakka-noodles",
+    "slug": "chicken-hakka-noodles",
+    "name": "Chicken Hakka Noodles",
+    "description": "Wok-tossed noodles with chicken and vegetables.",
+    "price": 42500,
+    "diet": "non_veg",
+    "allergens": [
+     "Gluten",
+     "Soy",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1758979690131-11e2aa0b142b?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Denis, https://unsplash.com/photos/kTROrGtnm7U",
+    "options": []
+   },
+   {
+    "id": "vegetable-fried-rice",
+    "slug": "vegetable-fried-rice",
+    "name": "Vegetable Fried Rice",
+    "description": "Wok-fried rice with vegetables and spring onion.",
+    "price": 34500,
+    "diet": "veg",
+    "allergens": [
+     "Soy",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1664717698774-84f62382613b?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "herry shani, https://unsplash.com/photos/MVMohJBieo4",
+    "options": []
+   },
+   {
+    "id": "chicken-fried-rice",
+    "slug": "chicken-fried-rice",
+    "name": "Chicken Fried Rice",
+    "description": "Wok-fried rice with chicken, egg and spring onion.",
+    "price": 42500,
+    "diet": "non_veg",
+    "allergens": [
+     "Soy",
+     "Gluten",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   },
+   {
+    "id": "chilli-paneer",
+    "slug": "chilli-paneer",
+    "name": "Chilli Paneer",
+    "description": "Crisp paneer with peppers in a chilli and soy sauce.",
+    "price": 39500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Soy",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1690401767645-595de0e0e5f8?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Pixelsnap Visualz, https://unsplash.com/photos/jmp5ztWNPnU",
+    "options": []
+   },
+   {
+    "id": "chilli-chicken",
+    "slug": "chilli-chicken",
+    "name": "Chilli Chicken",
+    "description": "Crisp chicken with peppers in a chilli and soy sauce.",
+    "price": 47500,
+    "diet": "non_veg",
+    "allergens": [
+     "Soy",
+     "Gluten",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1710508774177-7ac2f3492675?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Sxanghai Joe, https://unsplash.com/photos/7NEGLCTAMzg",
+    "options": []
+   },
+   {
+    "id": "vegetable-dimsums",
+    "slug": "vegetable-dimsums",
+    "name": "Vegetable Dimsums",
+    "description": "Steamed dumplings filled with vegetables.",
+    "price": 37500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Soy",
+     "Sesame"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1604632910985-5a738e3237d2?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Febrian Zakaria, https://unsplash.com/photos/Z90khxupq5A",
+    "options": []
+   },
+   {
+    "id": "chicken-dimsums",
+    "slug": "chicken-dimsums",
+    "name": "Chicken Dimsums",
+    "description": "Steamed dumplings filled with chicken.",
+    "price": 42500,
+    "diet": "non_veg",
+    "allergens": [
+     "Gluten",
+     "Soy",
+     "Sesame"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1795268587717-b2c1c6f4092d?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Marshalok Brend, https://unsplash.com/photos/FTlqdeysfAU",
+    "options": []
+   },
+   {
+    "id": "sushi-vegetable-roll",
+    "slug": "sushi-vegetable-roll",
+    "name": "Sushi Vegetable Roll",
+    "description": "Seasoned rice and crisp vegetables rolled in nori.",
+    "price": 49500,
+    "diet": "veg",
+    "allergens": [
+     "Soy",
+     "Sesame",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   },
+   {
+    "id": "sushi-california-roll",
+    "slug": "sushi-california-roll",
+    "name": "Sushi California Roll",
+    "description": "Crab, avocado and cucumber rolled in seasoned rice.",
+    "price": 62500,
+    "diet": "non_veg",
+    "allergens": [
+     "Shellfish",
+     "Fish",
+     "Soy",
+     "Sesame",
+     "Egg",
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "breads-and-sides",
+  "slug": "breads-and-sides",
+  "name": "Breads and Sides",
+  "position": 6,
+  "items": [
+   {
+    "id": "butter-naan",
+    "slug": "butter-naan",
+    "name": "Butter Naan",
+    "description": "Soft tandoor bread brushed with butter.",
+    "price": 7500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1655979284091-eea0e93405ee?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Ajeet Panesar, https://unsplash.com/photos/WrE3ruckrwI",
+    "options": []
+   },
+   {
+    "id": "garlic-naan",
+    "slug": "garlic-naan",
+    "name": "Garlic Naan",
+    "description": "Tandoor bread with garlic and coriander.",
+    "price": 9500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1794336515860-c3584f85ded7?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "DP Singh Bhullar, https://unsplash.com/photos/z5xPf6ThY4w",
+    "options": []
+   },
+   {
+    "id": "laccha-paratha",
+    "slug": "laccha-paratha",
+    "name": "Laccha Paratha",
+    "description": "Flaky, layered whole-wheat bread.",
+    "price": 9500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1668357530437-72a12c660f94?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Hamza Dildar, https://unsplash.com/photos/Q_lbJP1NBoI",
+    "options": []
+   },
+   {
+    "id": "tandoori-roti",
+    "slug": "tandoori-roti",
+    "name": "Tandoori Roti",
+    "description": "Whole-wheat bread from the tandoor.",
+    "price": 4500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1718874560784-d4164371eb38?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "siddharth vyas, https://unsplash.com/photos/p4C7_mAJFm0",
+    "options": []
+   },
+   {
+    "id": "jeera-rice",
+    "slug": "jeera-rice",
+    "name": "Jeera Rice",
+    "description": "Basmati rice with toasted cumin.",
+    "price": 22500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1789991184293-224a84e41900?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Zoshua Colah, https://unsplash.com/photos/2wuoVk8wTzI",
+    "options": []
+   },
+   {
+    "id": "steamed-rice",
+    "slug": "steamed-rice",
+    "name": "Steamed Rice",
+    "description": "Plain steamed basmati.",
+    "price": 19500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Pille R. Priske, https://unsplash.com/photos/xmuIgjuQG0M",
+    "options": []
+   },
+   {
+    "id": "masala-fries",
+    "slug": "masala-fries",
+    "name": "Masala Fries",
+    "description": "Crisp fries tossed in house spices.",
+    "price": 22500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Mitchell Luo, https://unsplash.com/photos/ChXHveqrb28",
+    "options": []
+   },
+   {
+    "id": "truffle-parmesan-fries",
+    "slug": "truffle-parmesan-fries",
+    "name": "Truffle Parmesan Fries",
+    "description": "Fries with truffle oil and parmesan.",
+    "price": 32500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1630431341771-1ceb084d6607?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Fernanda Martinez, https://unsplash.com/photos/h-S2RyyYthQ",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "desserts",
+  "slug": "desserts",
+  "name": "Desserts",
+  "position": 7,
+  "items": [
+   {
+    "id": "chocolate-lava-cake",
+    "slug": "chocolate-lava-cake",
+    "name": "Chocolate Lava Cake",
+    "description": "Warm chocolate cake with a molten centre.",
+    "price": 32500,
+    "diet": "egg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1511911063855-2bf39afa5b2e?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Jennifer Schmidt, https://unsplash.com/photos/gHm50qaMaXc",
+    "options": []
+   },
+   {
+    "id": "new-york-cheesecake",
+    "slug": "new-york-cheesecake",
+    "name": "New York Cheesecake",
+    "description": "Dense, creamy baked cheesecake on a biscuit base.",
+    "price": 37500,
+    "diet": "egg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1702925614886-50ad13c88d3f?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "A Studios, https://unsplash.com/photos/lKF0Urvp4RY",
+    "options": []
+   },
+   {
+    "id": "tiramisu",
+    "slug": "tiramisu",
+    "name": "Tiramisu",
+    "description": "Coffee-soaked sponge, mascarpone and cocoa.",
+    "price": 39500,
+    "diet": "egg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Marianna OLE, https://unsplash.com/photos/4El3DUkQs2g",
+    "options": []
+   },
+   {
+    "id": "belgian-chocolate-mousse",
+    "slug": "belgian-chocolate-mousse",
+    "name": "Belgian Chocolate Mousse",
+    "description": "Dark chocolate mousse, light and intense.",
+    "price": 32500,
+    "diet": "egg",
+    "allergens": [
+     "Dairy",
+     "Egg",
+     "Soy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1673551494277-92204546b504?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "American Heritage Chocolate, https://unsplash.com/photos/YxjIO0LmDO0",
+    "options": []
+   },
+   {
+    "id": "lotus-biscoff-cheesecake",
+    "slug": "lotus-biscoff-cheesecake",
+    "name": "Lotus Biscoff Cheesecake",
+    "description": "Cheesecake with caramelised biscuit and Biscoff spread.",
+    "price": 39500,
+    "diet": "egg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg",
+     "Soy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1672300742770-d286a1c0bd71?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "marya hussain, https://unsplash.com/photos/snBGQdIP75M",
+    "options": []
+   },
+   {
+    "id": "classic-brownie-with-ice-cream",
+    "slug": "classic-brownie-with-ice-cream",
+    "name": "Classic Brownie with Ice Cream",
+    "description": "Warm brownie with vanilla ice cream.",
+    "price": 34500,
+    "diet": "egg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Egg",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1702827402870-7c33dc7b67be?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Alfredo Burgos, https://unsplash.com/photos/GOa6Bs6jj0o",
+    "options": []
+   },
+   {
+    "id": "gulab-jamun-with-rabri",
+    "slug": "gulab-jamun-with-rabri",
+    "name": "Gulab Jamun with Rabri",
+    "description": "Warm milk dumplings in syrup with thickened milk.",
+    "price": 27500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Gluten",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Anish Takke, https://unsplash.com/photos/wZjJYDw39o4",
+    "options": []
+   },
+   {
+    "id": "rasmalai",
+    "slug": "rasmalai",
+    "name": "Rasmalai",
+    "description": "Soft paneer discs in saffron milk with pistachio.",
+    "price": 27500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   },
+   {
+    "id": "shahi-tukda",
+    "slug": "shahi-tukda",
+    "name": "Shahi Tukda",
+    "description": "Crisp fried bread soaked in saffron milk, with nuts.",
+    "price": 32500,
+    "diet": "veg",
+    "allergens": [
+     "Gluten",
+     "Dairy",
+     "Nuts"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": null,
+    "imageCredit": "",
+    "options": []
+   },
+   {
+    "id": "creme-brulee",
+    "slug": "creme-brulee",
+    "name": "Crème Brûlée",
+    "description": "Vanilla custard under a crisp caramel top.",
+    "price": 37500,
+    "diet": "egg",
+    "allergens": [
+     "Dairy",
+     "Egg"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1615235739538-95040f341ba8?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Max Griss, https://unsplash.com/photos/Wp7ZsJYWP0M",
+    "options": []
+   },
+   {
+    "id": "panna-cotta",
+    "slug": "panna-cotta",
+    "name": "Panna Cotta",
+    "description": "Set vanilla cream with berries. Made with gelatine.",
+    "price": 34500,
+    "diet": "non_veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1613505411792-208b15f862b0?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Adél Grőber, https://unsplash.com/photos/eKEBV50VeZs",
+    "options": []
+   },
+   {
+    "id": "fresh-fruit-platter",
+    "slug": "fresh-fruit-platter",
+    "name": "Fresh Fruit Platter",
+    "description": "Seasonal fruit, cut to order.",
+    "price": 32500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1641642400143-6be68f1a0918?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "VD Photography, https://unsplash.com/photos/h4XEpzG4Y-I",
+    "options": []
+   }
+  ]
+ },
+ {
+  "id": "beverages",
+  "slug": "beverages",
+  "name": "Beverages",
+  "position": 8,
+  "items": [
+   {
+    "id": "fresh-lime-soda",
+    "slug": "fresh-lime-soda",
+    "name": "Fresh Lime Soda",
+    "description": "Fresh lime and soda, sweet or salted.",
+    "price": 17500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1621330716555-5cad596c4562?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "montatip lilitsanong, https://unsplash.com/photos/mZT5bMpmDGQ",
+    "options": []
+   },
+   {
+    "id": "virgin-mojito",
+    "slug": "virgin-mojito",
+    "name": "Virgin Mojito",
+    "description": "Mint, lime and soda over crushed ice.",
+    "price": 22500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1659046842567-2787b5c9c2fe?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Hernan Gonzalez, https://unsplash.com/photos/WLUnyJib5OU",
+    "options": []
+   },
+   {
+    "id": "blue-lagoon",
+    "slug": "blue-lagoon",
+    "name": "Blue Lagoon",
+    "description": "Blue citrus cooler with lemon and soda. No alcohol.",
+    "price": 24500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1783705956680-195b93288b17?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Oliver Esquivel, https://unsplash.com/photos/H0MaHemMxdU",
+    "options": []
+   },
+   {
+    "id": "strawberry-cooler",
+    "slug": "strawberry-cooler",
+    "name": "Strawberry Cooler",
+    "description": "Strawberry and lime over ice.",
+    "price": 24500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1497534446932-c925b458314e?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Whitney Wright, https://unsplash.com/photos/TgQkxQc-t_U",
+    "options": []
+   },
+   {
+    "id": "mango-smoothie",
+    "slug": "mango-smoothie",
+    "name": "Mango Smoothie",
+    "description": "Ripe mango blended with yoghurt.",
+    "price": 27500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1680588194311-6eb00e9c1e25?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Shree Iyer, https://unsplash.com/photos/ufmEG5h07DA",
+    "options": []
+   },
+   {
+    "id": "cold-coffee",
+    "slug": "cold-coffee",
+    "name": "Cold Coffee",
+    "description": "Chilled coffee blended with milk and ice cream.",
+    "price": 22500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1642647391072-6a2416f048e5?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "pariwat pannium, https://unsplash.com/photos/rzX8bOle9xs",
+    "options": []
+   },
+   {
+    "id": "cappuccino",
+    "slug": "cappuccino",
+    "name": "Cappuccino",
+    "description": "Espresso with steamed milk and thick foam.",
+    "price": 19500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1506372023823-741c83b836fe?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Dani, https://unsplash.com/photos/ZLqxSzvVr7I",
+    "options": []
+   },
+   {
+    "id": "cafe-latte",
+    "slug": "cafe-latte",
+    "name": "Café Latte",
+    "description": "Espresso with smooth steamed milk.",
+    "price": 19500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Nathan Dumlao, https://unsplash.com/photos/ikU3J1nr52w",
+    "options": []
+   },
+   {
+    "id": "masala-chai",
+    "slug": "masala-chai",
+    "name": "Masala Chai",
+    "description": "Tea simmered with milk, ginger and cardamom.",
+    "price": 12500,
+    "diet": "veg",
+    "allergens": [
+     "Dairy"
+    ],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1683533699004-7f6b9e5a073f?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Ananthan Chithiraikani, https://unsplash.com/photos/7-PQGUrIGOc",
+    "options": []
+   },
+   {
+    "id": "fresh-orange-juice",
+    "slug": "fresh-orange-juice",
+    "name": "Fresh Orange Juice",
+    "description": "Squeezed to order.",
+    "price": 22500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1689066117649-0ca9762fc92c?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Sandie Peters, https://unsplash.com/photos/tGrudeNNGSE",
+    "options": []
+   },
+   {
+    "id": "mineral-water",
+    "slug": "mineral-water",
+    "name": "Mineral Water",
+    "description": "Chilled bottled water.",
+    "price": 7500,
+    "diet": "veg",
+    "allergens": [],
+    "allergensChecked": false,
+    "available": true,
+    "imageUrl": "https://images.unsplash.com/photo-1559839914-17aae19cec71?w=1600&q=85&fm=jpg&fit=max",
+    "imageCredit": "Laura Mitulla, https://unsplash.com/photos/7Zlds3gm7NU",
+    "options": []
+   }
+  ]
+ }
+]

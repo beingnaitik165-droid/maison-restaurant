@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, media, SplitText } from "@/lib/gsap";
 
 type RevealTextProps = {
-  as?: "h2" | "p";
+  as?: "h1" | "h2" | "p";
   id?: string;
   className?: string;
   children: ReactNode;

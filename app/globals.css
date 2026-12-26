@@ -1003,3 +1003,306 @@
     clip-path: inset(100% 0 0 0);
   }
 }
+
+/* --------------------------------------------------------------------------
+   Staff and management screens: the same palette, built for speed
+   -------------------------------------------------------------------------- */
+
+:root {
+  --status-arrived: #8fb8dc;
+  --status-occupied: #e2c078;
+  --status-cooking: #e39152;
+  --status-bill: #bda2e6;
+  --status-cleaning: #7cc4bd;
+}
+
+@layer components {
+  .plan-table[data-status="arrived"] .plan-ring {
+    stroke: var(--status-arrived);
+  }
+
+  .plan-table[data-status="occupied"] .plan-ring {
+    stroke: var(--status-occupied);
+    stroke-width: 7;
+  }
+
+  .plan-table[data-status="food_preparing"] .plan-ring {
+    stroke: var(--status-cooking);
+    stroke-width: 7;
+    stroke-dasharray: 22 6;
+  }
+
+  .plan-table[data-status="bill_requested"] .plan-ring {
+    stroke: var(--status-bill);
+    stroke-width: 7;
+    stroke-dasharray: 14 4 3 4;
+  }
+
+  .plan-table[data-status="cleaning"] .plan-ring {
+    stroke: var(--status-cleaning);
+    stroke-dasharray: 4 6;
+  }
+
+  .plan-table[data-status="out_of_service"] .plan-ring {
+    stroke: var(--status-unavailable);
+    stroke-dasharray: 2 7;
+  }
+
+  .plan-table[data-status="out_of_service"] {
+    opacity: 0.42;
+  }
+
+  .status-dot[data-status="arrived"] {
+    border-color: var(--status-arrived);
+  }
+
+  .status-dot[data-status="occupied"] {
+    border-color: var(--status-occupied);
+    background: var(--status-occupied);
+  }
+
+  .status-dot[data-status="food_preparing"] {
+    border-color: var(--status-cooking);
+    background: linear-gradient(90deg, var(--status-cooking) 50%, transparent 50%);
+  }
+
+  .status-dot[data-status="bill_requested"] {
+    border-color: var(--status-bill);
+    border-style: double;
+  }
+
+  .status-dot[data-status="cleaning"] {
+    border-color: var(--status-cleaning);
+    border-style: dashed;
+    border-width: 2.5px;
+  }
+
+  .status-dot[data-status="out_of_service"] {
+    border-style: dotted;
+  }
+
+  .staff-input {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    color: var(--color-ivory-100);
+    background: #15120f;
+    border: 1px solid rgb(246 241 231 / 0.24);
+    border-radius: 0;
+    color-scheme: dark;
+  }
+
+  .staff-input:focus-visible {
+    outline: 2px solid var(--color-gold-300);
+    outline-offset: 0;
+  }
+
+  .staff-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.875rem;
+    padding: 0 1.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-900);
+    background: var(--color-gold-300);
+    border: 1px solid var(--color-gold-300);
+    transition: background-color 0.2s var(--ease-maison);
+  }
+
+  .staff-button:hover {
+    background: #d8bb80;
+  }
+
+  .staff-button:disabled,
+  .area-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .staff-link {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    color: rgb(246 241 231 / 0.72);
+    border-bottom: 2px solid transparent;
+  }
+
+  .staff-link:hover {
+    color: var(--color-ivory-100);
+  }
+
+  .staff-link[aria-current] {
+    color: var(--color-ivory-100);
+    border-color: var(--color-gold-300);
+  }
+
+  @media (min-width: 64rem) {
+    .staff-link {
+      border-bottom: 0;
+      border-left: 2px solid transparent;
+    }
+  }
+
+  /* Old-style figures look elegant on the website, but a till needs a 1 that can't be read as an I. */
+  .staff-area {
+    font-variant-numeric: lining-nums;
+  }
+
+  .staff-figure {
+    font-size: clamp(1.85rem, 1.5rem + 1vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .staff-heading {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .staff-list {
+    border-top: 1px solid rgb(246 241 231 / 0.14);
+  }
+
+  .staff-list > li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgb(246 241 231 / 0.14);
+  }
+
+  .staff-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 42%), 1fr));
+    gap: 1.75rem 1.5rem;
+    padding: 1.75rem 0;
+    border-block: 1px solid rgb(246 241 231 / 0.14);
+  }
+
+  .staff-details > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgb(201 169 106 / 0.6);
+    text-underline-offset: 5px;
+  }
+
+  .staff-table {
+    width: 100%;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .staff-table th {
+    padding: 0.5rem 1rem 0.5rem 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: left;
+    color: rgb(246 241 231 / 0.65);
+  }
+
+  .staff-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-top: 1px solid rgb(246 241 231 / 0.12);
+  }
+
+  /* The name stays in view while the week scrolls sideways. */
+  .staff-table[data-roster] tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-ink-900);
+  }
+
+  .staff-table :is(th, td)[data-number] {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  /* The square mark used on menus and packaging in India: dot for vegetarian, triangle for non-vegetarian. */
+  .diet-mark {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border: 1.5px solid currentColor;
+  }
+
+  .diet-mark::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .diet-mark[data-diet="veg"] {
+    color: #6fbf73;
+  }
+
+  .diet-mark[data-diet="egg"] {
+    color: #e2c078;
+  }
+
+  .diet-mark[data-diet="non_veg"] {
+    color: #e0766d;
+  }
+
+  .diet-mark[data-diet="non_veg"]::after {
+    border-radius: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .receipt {
+    width: 100%;
+    max-width: 22rem;
+    padding: 1.75rem 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    color: #14110f;
+    background: #fffdf8;
+  }
+
+  .receipt hr {
+    margin: 0.85rem 0;
+    border: 0;
+    border-top: 1px dashed #8a8378;
+  }
+
+  .dish-placeholder {
+    background:
+      radial-gradient(circle at 50% 45%, rgb(201 169 106 / 0.16), transparent 62%),
+      #14110f;
+  }
+}
+
+/* Printing a bill prints only the receipt. 80 mm is the usual till roll. */
+@media print {
+  @page {
+    margin: 4mm;
+  }
+
+  html,
+  body,
+  .surface-ink {
+    background: #fff !important;
+  }
+
+  .staff-chrome,
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt {
+    max-width: 72mm;
+    padding: 0;
+    font-size: 11pt;
+  }
+}

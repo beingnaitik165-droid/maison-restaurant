@@ -1,4 +1,4 @@
-/** Turns the database's short error codes into sentences a guest can act on. */
+/** Turns the database's short error codes into sentences a guest or a member of staff can act on. */
 const MESSAGES: Record<string, string> = {
   TABLE_TAKEN: "Someone has just reserved this table for that time. Please choose another table or time.",
   TABLE_UNAVAILABLE: "This table is out of service at the moment. Please choose another.",
@@ -13,6 +13,34 @@ const MESSAGES: Record<string, string> = {
   CANNOT_CHANGE: "This reservation can no longer be changed.",
   NOT_FOUND: "We couldn't find a reservation with that reference and email address.",
   NOT_CONNECTED: "Online reservations aren't open yet, so nothing has been saved.",
+  // Staff area
+  NOT_ALLOWED: "Your role doesn't allow this.",
+  NOT_SET_UP: "The database is missing the restaurant tables. Run the files in supabase/migrations, as described in supabase/README.md.",
+  SIGNED_OUT: "Your session has ended. Please sign in again.",
+  TABLE_OCCUPIED: "This table is in use or not ready yet.",
+  BOOKED_SOON: "This table is reserved within the next 45 minutes. Please choose another.",
+  UNPAID_ORDER: "This table has an open order. Bill it, or remove every dish first.",
+  ORDER_CLOSED: "This order has already been billed or closed.",
+  EMPTY_ORDER: "Add at least one dish first.",
+  DISH_UNAVAILABLE: "One of these dishes has just sold out or changed. Please check the order.",
+  CHOOSE_SIZE: "Please choose a size.",
+  REASON_NEEDED: "Please give a short reason.",
+  NEEDS_MANAGER: "A manager or the owner needs to do this.",
+  INVALID_DISCOUNT: "Please check the discount.",
+  KITCHEN_NOT_FINISHED: "Some dishes haven't been served yet. Mark them served or remove them, then make the bill.",
+  REFERENCE_NEEDED: "Enter the transaction number from the card slip or UPI app.",
+  REFERENCE_USED: "That transaction number is already recorded on another payment.",
+  WRONG_AMOUNT: "The amount is more than what is left.",
+  ALREADY_PAID: "This bill is already settled.",
+  ALREADY_CLOCKED_IN: "You are already clocked in.",
+  NOT_CLOCKED_IN: "You aren't clocked in.",
+  NAME_USED: "That name is already used.",
+  CATEGORY_IN_USE: "Move or delete the dishes in this category first. Dishes on old bills also keep it in use.",
+  LAST_OWNER: "There must always be at least one active owner.",
+  EMAIL_USED: "That email address already has an account.",
+  WEAK_PASSWORD: "Use a longer password: at least 10 characters.",
+  BAD_IMAGE: "Please choose a JPEG, PNG, WebP or AVIF photo under 4 MB.",
+  UPLOAD_FAILED: "The photo couldn't be saved. Please try again.",
   UNREACHABLE: "We couldn't reach the reservation book, so we can't be sure this was saved. Please check before trying again.",
 };
 

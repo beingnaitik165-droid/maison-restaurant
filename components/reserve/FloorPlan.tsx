@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, media } from "@/lib/gsap";
 import { AREAS, PLAN, TABLES, tableById, type DiningTable } from "@/lib/reservations/layout";
 import { PlanArchitecture } from "./PlanArchitecture";
-import { PlanTable, type DisplayStatus } from "./PlanTable";
+import { PlanTable, type DisplayStatus, type PlanStatus } from "./PlanTable";
 
 export const STATUS_TEXT: Record<DisplayStatus, string> = {
   available: "Available",
@@ -17,7 +17,9 @@ export const STATUS_TEXT: Record<DisplayStatus, string> = {
 };
 
 type FloorPlanProps = {
-  statusOf: (table: DiningTable) => DisplayStatus;
+  statusOf: (table: DiningTable) => PlanStatus;
+  /** The words for each status. The staff plan has its own. */
+  statusText?: Partial<Record<PlanStatus, string>>;
   selectedId: string | null;
   onSelect: (id: string) => void;
 };
@@ -31,7 +33,7 @@ const MAX_ZOOM = 2.6;
  * The interactive plan. Drag or swipe to move, pinch or use the buttons to zoom.
  * A press only counts as choosing a table if the finger or mouse has not moved.
  */
-export function FloorPlan({ statusOf, selectedId, onSelect }: FloorPlanProps) {
+export function FloorPlan({ statusOf, statusText = STATUS_TEXT, selectedId, onSelect }: FloorPlanProps) {
   const frame = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const view = useRef<View>({ x: 0, y: 0, k: 1 });
@@ -247,7 +249,7 @@ export function FloorPlan({ statusOf, selectedId, onSelect }: FloorPlanProps) {
                 table={table}
                 status={status}
                 selected={table.id === selectedId}
-                label={`Table ${table.id.slice(1)}, ${AREAS[table.area].name}, seats ${table.seats}. ${STATUS_TEXT[status]}.`}
+                label={`Table ${table.id.slice(1)}, ${AREAS[table.area].name}, seats ${table.seats}. ${statusText[status]}.`}
                 onSelect={select}
                 onPoint={point}
               />
@@ -263,7 +265,7 @@ export function FloorPlan({ statusOf, selectedId, onSelect }: FloorPlanProps) {
             {AREAS[hovered.area].name} · seats {hovered.seats}
           </p>
           <p className="mt-1" data-status={statusOf(hovered)}>
-            {STATUS_TEXT[statusOf(hovered)]}
+            {statusText[statusOf(hovered)]}
           </p>
         </div>
       )}

@@ -45,17 +45,27 @@ function Experience() {
   const [area, setArea] = useState<AreaId | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [booking, setBooking] = useState(false);
-  const { tables, state, refresh } = useAvailability(evening.date, evening.time);
+  const { tables, seats, state, refresh } = useAvailability(evening.date, evening.time);
+
+  // A manager can change how many people a table takes.
+  const seated = useCallback(
+    (table: DiningTable): DiningTable => {
+      const limits = seats?.[table.id];
+      return limits ? { ...table, minGuests: limits[0], seats: limits[1] } : table;
+    },
+    [seats],
+  );
 
   const statusOf = useCallback(
     (table: DiningTable): DisplayStatus => {
-      if (!fitsParty(table, evening.guests) || (area && table.area !== area)) return "unsuitable";
+      if (!fitsParty(seated(table), evening.guests) || (area && table.area !== area)) return "unsuitable";
       return tables?.[table.id] ?? "unknown";
     },
-    [tables, evening.guests, area],
+    [tables, seated, evening.guests, area],
   );
 
-  const selected = tableById(selectedId);
+  const chosen = tableById(selectedId);
+  const selected = chosen && seated(chosen);
   const free = TABLES.filter((table) => statusOf(table) === "available").length;
   const chooseArea = (next: AreaId | null) => {
     setArea(next);

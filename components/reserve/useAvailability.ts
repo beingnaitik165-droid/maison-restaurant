@@ -5,7 +5,10 @@ import type { Availability } from "@/lib/reservations/types";
 
 const REFRESH_MS = 15_000;
 
-type Result = { slot: string; tables?: Availability; problem?: "not_connected" | "failed" };
+/** Fewest and most guests at each table. */
+export type TableSeats = Record<string, [number, number]>;
+
+type Result = { slot: string; tables?: Availability; seats?: TableSeats | null; problem?: "not_connected" | "failed" };
 
 /**
  * Live availability for one evening. Refreshes every 15 seconds while the page is visible,
@@ -23,7 +26,7 @@ export function useAvailability(date: string, time: string) {
       try {
         const response = await fetch(`/api/availability?${new URLSearchParams({ date, time })}`, { signal: controller.signal });
         const body = await response.json();
-        if (response.ok) setResult({ slot, tables: body.tables });
+        if (response.ok) setResult({ slot, tables: body.tables, seats: body.seats });
         else setResult({ slot, problem: body.code === "NOT_CONNECTED" ? "not_connected" : "failed" });
       } catch {
         if (!controller.signal.aborted) setResult({ slot, problem: "failed" });
@@ -42,6 +45,7 @@ export function useAvailability(date: string, time: string) {
   const current = result?.slot === slot ? result : null;
   return {
     tables: current?.tables ?? null,
+    seats: result?.seats ?? null,
     state: !current ? ("loading" as const) : current.problem ?? ("ready" as const),
     refresh: useCallback(() => setNonce((value) => value + 1), []),
   };
